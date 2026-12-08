@@ -10,7 +10,10 @@ function M.regenerate()
   vim.fn.mkdir(vim.fn.fnamemodify(dict_path, ":h"), "p")
   vim.system(
     { "sh", "-c", string.format(
-        "rg -o --no-filename -tmarkdown '\\w+' %s | sort -u > %s",
+        -- awk drops junk tokens: >=40 chars, or >=16 chars mixing upper+lower+digits (keys, hashes)
+        "rg -o --no-filename -tmarkdown '\\w+' %s"
+          .. " | awk 'length < 40 && !(length >= 16 && /[0-9]/ && /[a-z]/ && /[A-Z]/)'"
+          .. " | sort -u > %s",
         vim.fn.shellescape(vault_path), vim.fn.shellescape(dict_path)
       ) },
     { text = true },

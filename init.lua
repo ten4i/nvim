@@ -12,7 +12,7 @@ vim.opt.mouse = "a"
 vim.opt.encoding = "utf-8"
 -- vim.opt.relativenumber = true
 -- vim.opt.number = true
-vim.opt.numberwidth = 1
+-- vim.opt.numberwidth = 1
 vim.opt.swapfile = false
 vim.opt.scrolloff = 7
 vim.opt.tabstop = 4
@@ -136,6 +136,13 @@ vim.api.nvim_create_user_command("Q", "qa!", {})
 vim.api.nvim_create_user_command("Qall", "qall!", {})
 vim.api.nvim_create_user_command("Wqall", "wqall!", {})
 
+-- :Trim -- remove trailing whitespace in the whole buffer, keep cursor and search
+vim.api.nvim_create_user_command("Trim", function()
+  local view = vim.fn.winsaveview()
+  vim.cmd([[keeppatterns %s/\s\+$//e]])
+  vim.fn.winrestview(view)
+end, { desc = "Remove trailing whitespace" })
+
 -- MACROS
 function _G.SaveMacro()
   local r = vim.fn.nr2char(vim.fn.getchar())
@@ -181,14 +188,10 @@ Plug 'pgdouyon/vim-yin-yang'
 " themes matching ~/.config/kitty/themes (picked in lua/theme_changer.lua)
 Plug 'catppuccin/nvim', {'as': 'catppuccin'}
 Plug 'Mofiqul/dracula.nvim'
-Plug 'neanias/everforest-nvim'
 Plug 'projekt0n/github-nvim-theme'
 Plug 'ellisonleao/gruvbox.nvim'
 Plug 'crusoexia/vim-monokai'
-Plug 'shaunsingh/nord.nvim'
 Plug 'navarasu/onedark.nvim'
-Plug 'rose-pine/neovim', {'as': 'rose-pine'}
-Plug 'ishan9299/nvim-solarized-lua'
 Plug 'folke/tokyonight.nvim'
 Plug 'chriskempson/vim-tomorrow-theme'
 Plug 'neoclide/coc.nvim', {'branch': 'release'}
@@ -217,14 +220,12 @@ require('barbar').setup({
 -- =========================
 
 -- navigation
-vim.keymap.set("", "<S-Left>", ":BufferPrev<CR>", { silent = true })
-vim.keymap.set("", "<S-Right>", ":BufferNext<CR>", { silent = true })
-vim.keymap.set("n", "<leader>k", "<Cmd>BufferNext<CR>", { silent = true, desc = "Next tab" })
-vim.keymap.set("n", "<leader>j", "<Cmd>BufferPrevious<CR>", { silent = true, desc = "Previous tab" })
-vim.keymap.set("i", "<S-Left>", "<Esc>:BufferPrev<CR>", { silent = true })
-vim.keymap.set("i", "<S-Right>", "<Esc>:BufferNext<CR>", { silent = true })
-vim.keymap.set("t", "<S-Left>", [[<C-\><C-n>:BufferPrev<CR>]], { silent = true })
-vim.keymap.set("t", "<S-Right>", [[<C-\><C-n>:BufferNext<CR>]], { silent = true })
+vim.keymap.set("", "<S-Left>", "<Cmd>BufferPrevious<CR>", { silent = true, desc = "Previous buffer" })
+vim.keymap.set("", "<S-Right>", "<Cmd>BufferNext<CR>", { silent = true, desc = "Next buffer" })
+vim.keymap.set("i", "<S-Left>", "<Esc><Cmd>BufferPrevious<CR>", { silent = true, desc = "Previous buffer" })
+vim.keymap.set("i", "<S-Right>", "<Esc><Cmd>BufferNext<CR>", { silent = true, desc = "Next buffer" })
+vim.keymap.set("t", "<S-Left>", [[<C-\><C-n><Cmd>BufferPrevious<CR>]], { silent = true, desc = "Previous buffer" })
+vim.keymap.set("t", "<S-Right>", [[<C-\><C-n><Cmd>BufferNext<CR>]], { silent = true, desc = "Next buffer" })
 vim.keymap.set("n", "<S-Down>", "8j")
 vim.keymap.set("n", "<S-Up>", "8k")
 vim.keymap.set("v", "<S-Down>", "8j")
@@ -267,6 +268,13 @@ vim.keymap.set("n", "<leader>sv", ":source $MYVIMRC<CR>")
 
 -- rotation
 vim.keymap.set("n", "<leader>w", "<C-w>")
+
+-- Alt+arrows — move between nvim splits, then on to the tmux pane at the edge
+-- (vim-tmux-navigator; ~/.tmux.conf passes M-arrows to nvim)
+for key, dir in pairs({ Left = "Left", Right = "Right", Up = "Up", Down = "Down" }) do
+  vim.keymap.set({ "n", "i", "v", "t" }, "<M-" .. key .. ">", "<Cmd>TmuxNavigate" .. dir .. "<CR>",
+    { desc = "window: go to split / tmux pane " .. dir:lower() })
+end
 -- remap q
 vim.keymap.set("n", "Q", "q")
 vim.keymap.set("n", "q", "<nop>")
@@ -355,7 +363,7 @@ vim.keymap.set("n", "zz", function()
   end
 end, { silent = true })
 
-vim.keymap.set("n", "<leader>bf", function() require("conform").format() end)
+vim.keymap.set("n", "<leader>F", function() require("conform").format() end, { desc = "Format buffer" })
 
 -- rebuild the vault-wide dictionary used for coc completion in markdown
 vim.keymap.set("n", "<leader>vd", function() require("vault_dict").regenerate() end, { desc = "Rebuild vault dictionary" })

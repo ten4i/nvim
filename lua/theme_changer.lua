@@ -98,29 +98,24 @@ local function setup_mod(mod, opts)
 end
 
 local THEMES = {
-  ["mono-dark"]        = { "yin", "dark" },
+  ["mono-dark"]        = { "goodwolf", "dark" },
   ["mono-light"]       = { "yang", "light" },
   ["gray-graphite"]    = { "koda-dark", "dark" },
-  ["gray-slate"]       = { "koda-moss", "dark" },
+  ["gray-slate"]       = { "dracula-soft", "dark" },
   ["gray-silver"]      = { "koda-light", "light" },
   ["catppuccin-mocha"] = { "catppuccin-mocha", "dark" },
   ["catppuccin-latte"] = { "catppuccin-latte", "light" },
-  ["dracula"]          = { "dracula", "dark" },
-  ["everforest-dark"]  = { "everforest", "dark" },
+  ["dracula"]          = { "dracula-soft", "dark" },
   ["github-dark"]      = { "github_dark", "dark" },
   ["github-light"]     = { "github_light", "light" },
   ["gruvbox-dark"]     = { "gruvbox", "dark" },
   ["gruvbox-light"]    = { "gruvbox", "light" },
   ["kanagawa"]         = { "kanagawa", "dark" },
   ["monokai"]          = { "monokai", "dark" },
-  ["nord"]             = { "nord", "dark" },
   ["one-dark"]         = { "onedark", "dark", setup_mod("onedark", { style = "dark" }) },
   ["one-light"]        = { "onedark", "light", setup_mod("onedark", { style = "light" }) },
-  ["rose-pine"]        = { "rose-pine", "dark" },
-  ["solarized-dark"]   = { "solarized", "dark" },
-  ["solarized-light"]  = { "solarized", "light" },
   ["tokyo-night"]      = { "tokyonight-night", "dark" },
-  ["tomorrow-night"]   = { "Tomorrow-Night", "dark" },
+  ["tomorrow-night"]   = { "github_dark_dimmed", "dark" },
 }
 
 -- =========================================================
